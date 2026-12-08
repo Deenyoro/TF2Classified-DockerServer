@@ -37,7 +37,7 @@ if [[ "$(id -u)" == "0" ]]; then
         fi
     fi
 
-    exec runuser -u srcds -- "$0" "$@"
+    GAME_FILES_UPDATED=1 exec runuser -u srcds -- "$0" "$@"
 fi
 
 # ---------------------------------------------------------------------------
@@ -251,6 +251,12 @@ CFG_SUFFIX="_${SERVER_PORT}"
 # Here we only need to guard the UPDATE_GAME_FILES=false path.
 
 mkdir -p "${TF2_DIR}" "${CLASSIFIED_DIR}"
+
+# When the container starts as srcds (the image default), the root section
+# above never ran, so install/update game files here instead.
+if [[ "${UPDATE_GAME_FILES,,}" == "true" && -z "${GAME_FILES_UPDATED:-}" ]]; then
+    "$0" --update-only
+fi
 
 if [[ "${UPDATE_GAME_FILES,,}" != "true" ]]; then
     if [[ ! -d "${TF2_DIR}/tf" ]] || [[ ! -f "${CLASSIFIED_DIR}/srcds_linux64" ]]; then
