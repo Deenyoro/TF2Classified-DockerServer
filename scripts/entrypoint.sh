@@ -199,7 +199,7 @@ fi
 
 # Mod download URLs — override in .env to pin versions, set to "skip" to disable
 : "${MMS_URL:=https://mms.alliedmods.net/mmsdrop/2.0/mmsource-2.0.0-git1384-linux.tar.gz}"
-: "${SM_URL:=https://sm.alliedmods.net/smdrop/1.13/sourcemod-1.13.0-git7293-linux.tar.gz}"
+: "${SM_URL:=https://sm.alliedmods.net/smdrop/1.13/sourcemod-1.13.0-git7499-linux.tar.gz}"
 # SMJansson 64-bit is bundled in the image (upstream only ships 32-bit)
 : "${INSTALL_MODS:=true}"
 
